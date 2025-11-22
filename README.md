@@ -134,6 +134,17 @@ npm run dev    # This will NOT work correctly
 
 #### ✅ CORRECT (Use Two Separate Terminals)
 
+### Windows Users 🪟
+
+**Use the batch scripts for easiest setup:**
+
+1. **Backend:** Double-click `dev-windows.bat` in root folder
+2. **Frontend:** Double-click `dev-frontend.bat` in client folder
+
+Or see **WINDOWS_SETUP.md** for alternative methods.
+
+### Mac/Linux Users 🍎🐧
+
 **Terminal 1: Start Backend Server**
 ```bash
 cd server

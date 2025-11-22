@@ -157,7 +157,17 @@ npm run dev
 
 ### ✅ CORRECT WAY
 
-#### Terminal 1: Start Backend Server (from server folder)
+#### For Windows Users 🪟
+
+See **WINDOWS_SETUP.md** for batch script instructions.
+
+Quick way:
+1. Double-click `dev-windows.bat` (backend)
+2. Double-click `client/dev-frontend.bat` (frontend)
+
+#### For Mac/Linux Users 🍎🐧
+
+**Terminal 1: Start Backend Server (from server folder)**
 ```bash
 cd server
 npm install        # First time only
@@ -170,7 +180,7 @@ You should see:
 ✅ MongoDB connected successfully
 ```
 
-#### Terminal 2: Start Frontend (NEW terminal, from client folder)
+**Terminal 2: Start Frontend (NEW terminal, from client folder)**
 ```bash
 cd client
 npm install        # First time only
