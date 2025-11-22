@@ -2,6 +2,15 @@
 
 This guide walks you through setting up ShreyVerse locally for development.
 
+## ⚠️ CRITICAL: Separate Frontend & Backend
+
+**This is a SEPARATE frontend and backend MERN setup.**
+
+❌ **DO NOT run from root folder**
+❌ **DO NOT use a single `npm run dev` command**
+
+You MUST run client and server in TWO separate terminals from their own folders.
+
 ## ⏱️ Estimated Setup Time: 15-20 minutes
 
 ## Step 1: Prerequisites Installation (5 minutes)
@@ -32,11 +41,7 @@ git clone <your-repository-url>
 cd shreyvverse
 ```
 
-### Install Dependencies
-```bash
-npm install
-```
-This installs all required packages for both frontend and backend.
+⚠️ **DO NOT run `npm install` from root!** Install dependencies in each folder separately (see Step 6).
 
 ## Step 3: External Services Setup (8 minutes)
 
@@ -141,13 +146,22 @@ This installs all required packages for both frontend and backend.
    VITE_API_URL=http://localhost:5000
    ```
 
-## Step 6: Run the Application (Must use TWO SEPARATE TERMINALS)
+## Step 6: Run the Application (MUST use TWO SEPARATE TERMINALS)
 
-### Terminal 1: Start the Backend Server
+### ❌ WRONG WAY (DO NOT DO THIS)
+```bash
+# ❌ This will NOT work
+cd shreyvverse
+npm run dev
+```
 
+### ✅ CORRECT WAY
+
+#### Terminal 1: Start Backend Server (from server folder)
 ```bash
 cd server
-npm run dev
+npm install        # First time only
+npm run dev        # Runs on http://localhost:5000
 ```
 
 You should see:
@@ -156,11 +170,11 @@ You should see:
 ✅ MongoDB connected successfully
 ```
 
-### Terminal 2: Start the Frontend (in a NEW terminal)
-
+#### Terminal 2: Start Frontend (NEW terminal, from client folder)
 ```bash
 cd client
-npm run dev
+npm install        # First time only
+npm run dev        # Runs on http://localhost:5173
 ```
 
 You should see:
@@ -169,7 +183,11 @@ You should see:
   ➜  press h to show help
 ```
 
-**⚠️ IMPORTANT:** Both terminals must be running simultaneously. The frontend connects to the backend via `http://localhost:5000`
+**⚠️ CRITICAL:** 
+- Both terminals MUST keep running
+- Backend: http://localhost:5000
+- Frontend: http://localhost:5173
+- Frontend connects to backend via `VITE_API_URL=http://localhost:5000`
 
 ## Step 7: Access the Application
 

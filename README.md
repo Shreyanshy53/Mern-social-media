@@ -121,14 +121,24 @@ Copy the output and add it to your `.env` file.
 
 ## 🎯 Running the Application
 
-### Development Mode (Two Separate Terminals Required)
+### ⚠️ CRITICAL: Separate Frontend & Backend
 
-**⚠️ IMPORTANT:** You MUST run backend and frontend in TWO SEPARATE terminals. They cannot be combined.
+**This is a SEPARATE frontend and backend setup - NOT a combined app!**
 
-#### Terminal 1: Start Backend Server
+#### ❌ WRONG (DO NOT DO THIS)
+```bash
+# Do NOT run from root
+cd shreyvverse
+npm run dev    # This will NOT work correctly
+```
+
+#### ✅ CORRECT (Use Two Separate Terminals)
+
+**Terminal 1: Start Backend Server**
 ```bash
 cd server
-npm run dev
+npm install    # First time only
+npm run dev    # Runs on http://localhost:5000
 ```
 
 Expected output:
@@ -137,10 +147,11 @@ Expected output:
 ✅ MongoDB connected successfully
 ```
 
-#### Terminal 2: Start Frontend (in a NEW terminal window)
+**Terminal 2: Start Frontend (in a NEW terminal)**
 ```bash
 cd client
-npm run dev
+npm install    # First time only
+npm run dev    # Runs on http://localhost:5173
 ```
 
 Expected output:
@@ -151,24 +162,15 @@ Expected output:
 
 ### Access the Application
 
-- **Frontend URL:** http://localhost:5173
-- **Backend API:** http://localhost:5000
-- **Both terminals must stay running** while using the app
+- **Frontend URL:** http://localhost:5173 ← Open this in browser
+- **Backend API:** http://localhost:5000 (backend only, not for browser)
+- **Both terminals MUST stay running** while using the app
 
-### Legacy Mode (if needed)
+### Deployment
 
-The application runs in development mode with hot module reloading:
-
-```bash
-npm run dev
-```
-
-This command:
-- Starts the Express backend server on `http://localhost:5000`
-- Starts the Vite frontend development server on `http://localhost:5000`
-- Watches for file changes and auto-reloads
-
-The app will be available at: **http://localhost:5000**
+Backend and frontend are deployed as two SEPARATE services:
+- **Backend** → Deploy to Render/Railway (Node.js)
+- **Frontend** → Deploy to Netlify/Vercel (React)
 
 ### Production Mode
 
