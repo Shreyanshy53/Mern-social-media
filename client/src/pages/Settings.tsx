@@ -59,6 +59,7 @@ export default function Settings() {
       const response = await fetch("/api/users/profile", {
         method: "PATCH",
         body: submitData,
+        credentials: "include",
       });
 
       if (!response.ok) {
