@@ -20,7 +20,6 @@ export function AppLayout({ children }: AppLayoutProps) {
 
   const menuItems = [
     { icon: Home, label: "Home", path: "/", testId: "nav-home" },
-    { icon: Search, label: "Search", path: "/search", testId: "nav-search" },
     { icon: Search, label: "Explore", path: "/explore", testId: "nav-explore" },
     { icon: MessageCircle, label: "Messages", path: "/chat", testId: "nav-messages" },
     { icon: Heart, label: "Notifications", path: "/notifications", testId: "nav-notifications" },
@@ -39,7 +38,7 @@ export function AppLayout({ children }: AppLayoutProps) {
           <SidebarContent>
             <SidebarGroup>
               <div className="px-4 py-6">
-                <h1 className="text-2xl font-heading font-bold">Social</h1>
+                <h1 className="text-2xl font-heading font-bold">ShreyVerse</h1>
               </div>
               <SidebarGroupContent>
                 <SidebarMenu>
@@ -95,7 +94,7 @@ export function AppLayout({ children }: AppLayoutProps) {
         {/* Mobile Bottom Navigation */}
         <div className="md:hidden fixed bottom-0 left-0 right-0 bg-card border-t border-border z-50">
           <div className="flex justify-around items-center h-16 px-2">
-            {menuItems.slice(0, 5).map((item) => (
+            {[menuItems[0], menuItems[1], menuItems[2], menuItems[3], menuItems[4]].map((item) => (
               <Link key={item.path} href={item.path}>
                 <a
                   className={`flex flex-col items-center justify-center px-3 ${
