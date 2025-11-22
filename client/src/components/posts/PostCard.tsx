@@ -57,16 +57,20 @@ export function PostCard({ post }: PostCardProps) {
         <Link href={`/profile/${post.userId}`}>
           <Avatar className="h-10 w-10">
             <AvatarImage src={post.user?.avatar} />
-            <AvatarFallback>{post.user?.username?.[0].toUpperCase()}</AvatarFallback>
+            <AvatarFallback>{post.user?.username?.[0]?.toUpperCase() || "U"}</AvatarFallback>
           </Avatar>
         </Link>
         <div className="flex-1">
-          <Link href={`/profile/${post.userId}`} className="font-heading font-semibold hover:underline" data-testid="post-username">
-            {post.user?.username}
-          </Link>
-          <p className="text-xs text-muted-foreground">
-            {formatDistanceToNow(new Date(post.createdAt), { addSuffix: true })}
-          </p>
+          <div className="flex items-center gap-2">
+            <Link href={`/profile/${post.userId}`} className="font-heading font-semibold hover:underline" data-testid="post-username">
+              {post.user?.fullName || post.user?.username}
+            </Link>
+            <span className="text-xs text-muted-foreground">@{post.user?.username}</span>
+            <span className="text-xs text-muted-foreground">•</span>
+            <span className="text-xs text-muted-foreground" data-testid="post-timestamp">
+              {formatDistanceToNow(new Date(post.createdAt), { addSuffix: true })}
+            </span>
+          </div>
         </div>
         <Button variant="ghost" size="icon" data-testid="button-post-menu">
           <MoreHorizontal className="h-5 w-5" />
@@ -103,13 +107,9 @@ export function PostCard({ post }: PostCardProps) {
           >
             <Heart className={`h-6 w-6 ${isLiked ? "fill-red-500 text-red-500" : ""}`} />
           </Button>
-          <Link href={`/post/${post._id}`}>
-            <a>
-              <Button variant="ghost" size="icon" data-testid="button-comment">
-                <MessageCircle className="h-6 w-6" />
-              </Button>
-            </a>
-          </Link>
+          <Button variant="ghost" size="icon" data-testid="button-comment">
+            <MessageCircle className="h-6 w-6" />
+          </Button>
           <Button variant="ghost" size="icon" data-testid="button-share">
             <Send className="h-6 w-6" />
           </Button>
