@@ -34,27 +34,19 @@ const postSchema = new Schema<PostDocument>(
 postSchema.index({ userId: 1, createdAt: -1 });
 postSchema.index({ createdAt: -1 });
 
-// Clean up any invalid indexes on startup
-postSchema.pre('save', async function(next) {
+export const Post = mongoose.model<PostDocument>("Post", postSchema);
+
+// Clean up bad indexes on model creation
+Post.collection.on('index', async function() {
   try {
-    const collection = this.collection;
-    const indexes = await collection.getIndexes();
-    
-    // Drop any unique index on mediaUrl that shouldn't exist
+    const indexes = await Post.collection.getIndexes();
     for (const indexName in indexes) {
       const indexInfo = indexes[indexName];
       if (indexInfo.unique && indexName !== '_id_') {
-        try {
-          await collection.dropIndex(indexName);
-        } catch (e) {
-          // Index might not exist, continue
-        }
+        await Post.collection.dropIndex(indexName).catch(() => {});
       }
     }
   } catch (e) {
     // Continue even if cleanup fails
   }
-  next();
 });
-
-export const Post = mongoose.model<PostDocument>("Post", postSchema);
