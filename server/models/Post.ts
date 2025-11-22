@@ -36,21 +36,24 @@ postSchema.index({ createdAt: -1 });
 
 export const Post = mongoose.model<PostDocument>("Post", postSchema);
 
-// Clean up bad indexes when model is initialized
-setTimeout(async () => {
+// Clean up indexes on model creation
+Post.on('index', async () => {
   try {
+    // Drop all indexes except _id
     const indexes = await Post.collection.getIndexes();
-    for (const indexName in indexes) {
-      const indexInfo = indexes[indexName];
-      if (indexInfo.unique && indexName !== '_id_') {
+    for (const indexName of Object.keys(indexes)) {
+      if (indexName !== '_id_') {
         try {
           await Post.collection.dropIndex(indexName);
         } catch (e) {
-          // Ignore if index doesn't exist
+          // Ignore errors
         }
       }
     }
+    // Recreate only the indexes we want
+    await Post.collection.createIndex({ userId: 1, createdAt: -1 });
+    await Post.collection.createIndex({ createdAt: -1 });
   } catch (e) {
-    // Continue even if cleanup fails
+    console.error('Index cleanup error:', e);
   }
-}, 1000);
+});
