@@ -20,6 +20,7 @@ export function AppLayout({ children }: AppLayoutProps) {
 
   const menuItems = [
     { icon: Home, label: "Home", path: "/", testId: "nav-home" },
+    { icon: Search, label: "Search", path: "/search", testId: "nav-search" },
     { icon: Search, label: "Explore", path: "/explore", testId: "nav-explore" },
     { icon: MessageCircle, label: "Messages", path: "/chat", testId: "nav-messages" },
     { icon: Heart, label: "Notifications", path: "/notifications", testId: "nav-notifications" },

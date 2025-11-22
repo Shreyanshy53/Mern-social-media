@@ -15,6 +15,7 @@ import Explore from "@/pages/Explore";
 import Chat from "@/pages/Chat";
 import Notifications from "@/pages/Notifications";
 import Settings from "@/pages/Settings";
+import Search from "@/pages/Search";
 import NotFound from "@/pages/not-found";
 
 function ProtectedRoute({ component: Component }: { component: () => JSX.Element }) {
@@ -73,6 +74,9 @@ function Router() {
       </Route>
       <Route path="/explore">
         <ProtectedRoute component={Explore} />
+      </Route>
+      <Route path="/search">
+        <ProtectedRoute component={Search} />
       </Route>
       <Route path="/chat">
         <ProtectedRoute component={Chat} />
