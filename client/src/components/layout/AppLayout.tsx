@@ -1,12 +1,20 @@
 import { useAuth } from "@/contexts/AuthContext";
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider } from "@/components/ui/sidebar";
 import { Home, Search, MessageCircle, Heart, PlusSquare, User, Moon, Sun } from "lucide-react";
-import { Link, useLocation } from "wouter";
+import { Link, useLocation, useRoute } from "wouter";
 import { useTheme } from "@/contexts/ThemeContext";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useState } from "react";
 import { CreatePostModal } from "@/components/modals/CreatePostModal";
+
+declare global {
+  namespace JSX {
+    interface IntrinsicElements {
+      a: any;
+    }
+  }
+}
 
 interface AppLayoutProps {
   children: React.ReactNode;
@@ -15,7 +23,7 @@ interface AppLayoutProps {
 export function AppLayout({ children }: AppLayoutProps) {
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
-  const [location] = useLocation();
+  const [location, setLocation] = useLocation();
   const [isCreatePostOpen, setIsCreatePostOpen] = useState(false);
 
   const menuItems = [
@@ -25,6 +33,10 @@ export function AppLayout({ children }: AppLayoutProps) {
     { icon: Heart, label: "Notifications", path: "/notifications", testId: "nav-notifications" },
     { icon: User, label: "Profile", path: `/profile/${user?._id}`, testId: "nav-profile" },
   ];
+
+  const navigate = (path: string) => {
+    setLocation(path);
+  };
 
   const style = {
     "--sidebar-width": "16rem",
@@ -44,19 +56,18 @@ export function AppLayout({ children }: AppLayoutProps) {
                 <SidebarMenu>
                   {menuItems.map((item) => (
                     <SidebarMenuItem key={item.path}>
-                      <SidebarMenuButton
-                        asChild
-                        isActive={location === item.path}
-                        data-testid={item.testId}
-                        className="flex items-center gap-3"
-                      >
-                        <Link href={item.path}>
-                          <a className="flex items-center gap-3 w-full">
+                      <Link href={item.path}>
+                        <a>
+                          <SidebarMenuButton
+                            isActive={location === item.path}
+                            data-testid={item.testId}
+                            className="flex items-center gap-3"
+                          >
                             <item.icon className="h-5 w-5" />
                             <span>{item.label}</span>
-                          </a>
-                        </Link>
-                      </SidebarMenuButton>
+                          </SidebarMenuButton>
+                        </a>
+                      </Link>
                     </SidebarMenuItem>
                   ))}
                   <SidebarMenuItem>
