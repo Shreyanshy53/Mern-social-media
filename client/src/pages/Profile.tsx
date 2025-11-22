@@ -80,7 +80,7 @@ export default function Profile() {
         <div className="flex flex-col md:flex-row gap-8 mb-8">
           <Avatar className="h-32 w-32 md:h-40 md:w-40">
             <AvatarImage src={user.avatar} />
-            <AvatarFallback className="text-4xl">{user.username[0].toUpperCase()}</AvatarFallback>
+            <AvatarFallback className="text-4xl">{user?.username?.[0]?.toUpperCase() || "U"}</AvatarFallback>
           </Avatar>
 
           <div className="flex-1 space-y-4">
