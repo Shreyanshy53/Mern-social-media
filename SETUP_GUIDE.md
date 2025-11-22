@@ -129,26 +129,55 @@ This installs all required packages for both frontend and backend.
    node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
    ```
 
-## Step 5: Run the Application (1 minute)
+## Step 5: Create Client Environment File
+
+1. **Create `.env` in the client folder**
+   ```bash
+   cp client/.env.example client/.env
+   ```
+
+2. **Verify the content** (should contain):
+   ```env
+   VITE_API_URL=http://localhost:5000
+   ```
+
+## Step 6: Run the Application (Must use TWO SEPARATE TERMINALS)
+
+### Terminal 1: Start the Backend Server
 
 ```bash
+cd server
 npm run dev
 ```
 
 You should see:
 ```
-> rest-express@1.0.0 dev
-> NODE_ENV=development tsx server/index-dev.ts
-9:57:19 AM [express] serving on port 5000
+10:15:25 AM [express] serving on port 5000
+✅ MongoDB connected successfully
 ```
 
-## Step 6: Access the Application
+### Terminal 2: Start the Frontend (in a NEW terminal)
+
+```bash
+cd client
+npm run dev
+```
+
+You should see:
+```
+  ➜  Local:   http://localhost:5173/
+  ➜  press h to show help
+```
+
+**⚠️ IMPORTANT:** Both terminals must be running simultaneously. The frontend connects to the backend via `http://localhost:5000`
+
+## Step 7: Access the Application
 
 1. Open your browser
-2. Go to: `http://localhost:5000`
+2. Go to: `http://localhost:5173` (Frontend)
 3. You should see the ShreyVerse login page
 
-## Step 7: Create Your Account
+## Step 8: Create Your Account
 
 1. Click "Sign up"
 2. Fill in:
@@ -167,9 +196,11 @@ You should see:
 - [ ] Dependencies installed (`npm install` completed)
 - [ ] MongoDB Atlas cluster created and user set up
 - [ ] Cloudinary account created with credentials
-- [ ] `.env` file created with all credentials filled in
-- [ ] `npm run dev` runs without errors
-- [ ] Browser access to `http://localhost:5000` works
+- [ ] Root `.env` file created with all credentials filled in
+- [ ] Client `.env` file created with `VITE_API_URL=http://localhost:5000`
+- [ ] Backend running: `cd server && npm run dev` (Terminal 1, port 5000)
+- [ ] Frontend running: `cd client && npm run dev` (Terminal 2, port 5173)
+- [ ] Browser access to `http://localhost:5173` works
 - [ ] Can create an account and login
 
 ## 🆘 Troubleshooting
@@ -209,11 +240,22 @@ PORT=3000 npm run dev
 - They're harmless and don't break the app
 - Can be safely ignored in development
 
+### Frontend shows "API Error" or can't connect to backend
+- Make sure backend Terminal 1 is running (`cd server && npm run dev`)
+- Check that `client/.env` has `VITE_API_URL=http://localhost:5000`
+- Verify backend is on port 5000
+- Refresh the browser (Ctrl+R or Cmd+R)
+
+### Both terminals need to run simultaneously
+- Don't close Terminal 1 while using the app
+- If backend stops, restart it and refresh your browser
+- If frontend stops, restart it and navigate back to http://localhost:5173
+
 ### Still have issues?
-1. Check all error messages in terminal carefully
+1. Check all error messages in both terminals carefully
 2. Verify each `.env` variable is correct
 3. Make sure all prerequisites are installed
-4. Try stopping the server (Ctrl+C) and running again
+4. Try stopping (Ctrl+C) and running again
 5. Check the logs in the terminal for the actual error message
 
 ## 📚 Next Steps

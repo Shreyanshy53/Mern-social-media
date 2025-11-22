@@ -121,7 +121,41 @@ Copy the output and add it to your `.env` file.
 
 ## 🎯 Running the Application
 
-### Development Mode
+### Development Mode (Two Separate Terminals Required)
+
+**⚠️ IMPORTANT:** You MUST run backend and frontend in TWO SEPARATE terminals. They cannot be combined.
+
+#### Terminal 1: Start Backend Server
+```bash
+cd server
+npm run dev
+```
+
+Expected output:
+```
+10:15:25 AM [express] serving on port 5000
+✅ MongoDB connected successfully
+```
+
+#### Terminal 2: Start Frontend (in a NEW terminal window)
+```bash
+cd client
+npm run dev
+```
+
+Expected output:
+```
+  ➜  Local:   http://localhost:5173/
+  ➜  press h to show help
+```
+
+### Access the Application
+
+- **Frontend URL:** http://localhost:5173
+- **Backend API:** http://localhost:5000
+- **Both terminals must stay running** while using the app
+
+### Legacy Mode (if needed)
 
 The application runs in development mode with hot module reloading:
 
