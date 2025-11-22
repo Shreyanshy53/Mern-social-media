@@ -1,28 +1,64 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useLocation } from "wouter";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Send, Phone, Video } from "lucide-react";
+import { Send, Phone, Video, Paperclip, X } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useSocket } from "@/contexts/SocketContext";
+import { apiRequest, queryClient } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 import { formatDistanceToNow } from "date-fns";
 import type { Conversation, Message, User } from "@shared/schema";
 
 export default function Chat() {
   const { user: currentUser } = useAuth();
   const { socket, onlineUsers } = useSocket();
+  const [location, setLocation] = useLocation();
+  const { toast } = useToast();
   const [selectedConversation, setSelectedConversation] = useState<string | null>(null);
   const [messageText, setMessageText] = useState("");
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [isCallActive, setIsCallActive] = useState(false);
+  const [callType, setCallType] = useState<"audio" | "video" | null>(null);
 
+  // Check if userId param is present to auto-create conversation
+  const urlParams = new URLSearchParams(typeof window !== "undefined" ? window.location.search : "");
+  const userIdParam = urlParams.get("userId");
+
+  // Auto-create conversation if userId is in URL params
+  const [autoConvCreated, setAutoConvCreated] = useState(false);
+  
   const { data: conversations, isLoading: conversationsLoading } = useQuery<
     (Conversation & { otherUser?: User })[]
   >({
     queryKey: ["/api/conversations"],
   });
+
+  // Auto-create conversation from URL param
+  const handleAutoCreateConversation = async () => {
+    if (userIdParam && !autoConvCreated && conversations) {
+      try {
+        const response = await apiRequest("POST", "/api/conversations", {
+          otherUserId: userIdParam,
+        });
+        setSelectedConversation(response._id);
+        setAutoConvCreated(true);
+        // Remove the userId param from URL
+        window.history.replaceState({}, document.title, window.location.pathname);
+      } catch (error) {
+        toast({
+          title: "Error",
+          description: "Failed to start conversation",
+          variant: "destructive",
+        });
+      }
+    }
+  };
 
   const { data: messages, isLoading: messagesLoading } = useQuery<
     (Message & { sender?: User })[]
@@ -31,19 +67,64 @@ export default function Chat() {
     enabled: !!selectedConversation,
   });
 
-  const handleSendMessage = (e: React.FormEvent) => {
+  const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!messageText.trim() || !selectedConversation) return;
+    if (!selectedConversation) return;
+    if (!messageText.trim() && !selectedFile) return;
 
-    socket?.send(
-      JSON.stringify({
-        type: "message",
-        conversationId: selectedConversation,
-        text: messageText,
-      })
-    );
+    try {
+      if (selectedFile) {
+        // Handle file upload
+        const formData = new FormData();
+        formData.append("file", selectedFile);
+        
+        // Upload to a temporary location or directly to message
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          socket?.send(
+            JSON.stringify({
+              type: "message",
+              conversationId: selectedConversation,
+              text: messageText,
+              attachment: {
+                name: selectedFile.name,
+                type: selectedFile.type,
+                size: selectedFile.size,
+              },
+            })
+          );
+          setMessageText("");
+          setSelectedFile(null);
+        };
+        reader.readAsDataURL(selectedFile);
+      } else {
+        socket?.send(
+          JSON.stringify({
+            type: "message",
+            conversationId: selectedConversation,
+            text: messageText,
+          })
+        );
+        setMessageText("");
+      }
+      
+      queryClient.invalidateQueries({ queryKey: ["/api/conversations"] });
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to send message",
+        variant: "destructive",
+      });
+    }
+  };
 
-    setMessageText("");
+  const handleStartCall = (type: "audio" | "video") => {
+    setCallType(type);
+    setIsCallActive(true);
+    toast({
+      title: "Call Starting",
+      description: `${type === "audio" ? "Audio" : "Video"} call initiated to ${selectedConv?.otherUser?.username}`,
+    });
   };
 
   const selectedConv = conversations?.find((c) => c._id === selectedConversation);
@@ -51,8 +132,43 @@ export default function Chat() {
     ? onlineUsers.has(selectedConv.otherUser._id)
     : false;
 
+  // Initialize conversation when component mounts
+  React.useEffect(() => {
+    handleAutoCreateConversation();
+  }, [userIdParam, conversations]);
+
   return (
     <AppLayout>
+      {isCallActive && (
+        <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 rounded-lg">
+          <div className="bg-background rounded-lg p-8 text-center max-w-md">
+            <div className="mb-6">
+              {callType === "audio" ? (
+                <Phone className="h-12 w-12 mx-auto mb-4" />
+              ) : (
+                <Video className="h-12 w-12 mx-auto mb-4" />
+              )}
+            </div>
+            <p className="text-lg font-semibold mb-2">
+              {callType === "audio" ? "Audio" : "Video"} Call
+            </p>
+            <p className="text-muted-foreground mb-6">
+              Calling {selectedConv?.otherUser?.username}...
+            </p>
+            <div className="flex gap-2 justify-center">
+              <Button
+                variant="destructive"
+                onClick={() => {
+                  setIsCallActive(false);
+                  setCallType(null);
+                }}
+              >
+                End Call
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
       <div className="h-[calc(100vh-4rem)] md:h-screen flex">
         {/* Conversations List */}
         <div className="w-full md:w-80 border-r border-border">
@@ -135,10 +251,20 @@ export default function Chat() {
                   </div>
                 </div>
                 <div className="flex gap-2">
-                  <Button variant="ghost" size="icon" data-testid="button-audio-call">
+                  <Button 
+                    variant="ghost" 
+                    size="icon" 
+                    onClick={() => handleStartCall("audio")}
+                    data-testid="button-audio-call"
+                  >
                     <Phone className="h-5 w-5" />
                   </Button>
-                  <Button variant="ghost" size="icon" data-testid="button-video-call">
+                  <Button 
+                    variant="ghost" 
+                    size="icon"
+                    onClick={() => handleStartCall("video")}
+                    data-testid="button-video-call"
+                  >
                     <Video className="h-5 w-5" />
                   </Button>
                 </div>
@@ -183,8 +309,38 @@ export default function Chat() {
               </ScrollArea>
 
               {/* Message Input */}
-              <form onSubmit={handleSendMessage} className="p-4 border-t border-border">
+              <form onSubmit={handleSendMessage} className="p-4 border-t border-border space-y-2">
+                {selectedFile && (
+                  <div className="flex items-center gap-2 bg-muted p-2 rounded">
+                    <Paperclip className="h-4 w-4" />
+                    <span className="text-sm flex-1 truncate">{selectedFile.name}</span>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setSelectedFile(null)}
+                    >
+                      <X className="h-4 w-4" />
+                    </Button>
+                  </div>
+                )}
                 <div className="flex gap-2">
+                  <input
+                    type="file"
+                    id="file-input"
+                    onChange={(e) => setSelectedFile(e.target.files?.[0] || null)}
+                    className="hidden"
+                    data-testid="input-file"
+                  />
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => document.getElementById("file-input")?.click()}
+                    data-testid="button-attach"
+                  >
+                    <Paperclip className="h-5 w-5" />
+                  </Button>
                   <Input
                     placeholder="Type a message..."
                     value={messageText}

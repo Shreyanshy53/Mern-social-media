@@ -5,7 +5,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Settings, UserPlus, UserMinus, Grid, Bookmark } from "lucide-react";
+import { Settings, UserPlus, UserMinus, Grid, Bookmark, MessageCircle, Phone, Video } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -96,23 +96,37 @@ export default function Profile() {
                   </Button>
                 </Link>
               ) : (
-                <Button
-                  onClick={handleFollow}
-                  variant={isFollowing ? "secondary" : "default"}
-                  data-testid="button-follow"
-                >
-                  {isFollowing ? (
-                    <>
-                      <UserMinus className="h-4 w-4 mr-2" />
-                      Unfollow
-                    </>
-                  ) : (
-                    <>
-                      <UserPlus className="h-4 w-4 mr-2" />
-                      Follow
-                    </>
-                  )}
-                </Button>
+                <div className="flex gap-2">
+                  <Link href={`/chat?userId=${user._id}`}>
+                    <Button variant="default" data-testid="button-message">
+                      <MessageCircle className="h-4 w-4 mr-2" />
+                      Message
+                    </Button>
+                  </Link>
+                  <Button variant="outline" size="icon" data-testid="button-audio-call-profile">
+                    <Phone className="h-4 w-4" />
+                  </Button>
+                  <Button variant="outline" size="icon" data-testid="button-video-call-profile">
+                    <Video className="h-4 w-4" />
+                  </Button>
+                  <Button
+                    onClick={handleFollow}
+                    variant={isFollowing ? "secondary" : "outline"}
+                    data-testid="button-follow"
+                  >
+                    {isFollowing ? (
+                      <>
+                        <UserMinus className="h-4 w-4 mr-2" />
+                        Unfollow
+                      </>
+                    ) : (
+                      <>
+                        <UserPlus className="h-4 w-4 mr-2" />
+                        Follow
+                      </>
+                    )}
+                  </Button>
+                </div>
               )}
             </div>
 
