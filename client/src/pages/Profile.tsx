@@ -131,17 +131,33 @@ export default function Profile() {
               </div>
             </div>
 
-            <div>
-              <p className="font-semibold">{user.fullName}</p>
-              {user.bio && <p className="text-sm mt-1">{user.bio}</p>}
+            <div className="space-y-2">
+              <p className="font-semibold text-lg" data-testid="profile-fullname">{user.fullName}</p>
+              <p className="text-sm text-muted-foreground">@{user.username}</p>
+              {user.bio && <p className="text-sm mt-2" data-testid="profile-bio">{user.bio}</p>}
+              
+              <div className="flex gap-4 text-sm text-muted-foreground pt-2">
+                {(user as any)?.dateOfBirth && (
+                  <span data-testid="profile-dob">
+                    📅 Born {new Date((user as any).dateOfBirth).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
+                  </span>
+                )}
+                {(user as any)?.city && (
+                  <span data-testid="profile-city">
+                    📍 {(user as any).city}
+                  </span>
+                )}
+              </div>
+              
               {user.website && (
                 <a
                   href={user.website}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-primary hover:underline"
+                  className="text-sm text-primary hover:underline block"
+                  data-testid="profile-website"
                 >
-                  {user.website}
+                  🔗 {user.website}
                 </a>
               )}
             </div>

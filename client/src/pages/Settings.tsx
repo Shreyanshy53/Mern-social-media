@@ -22,6 +22,8 @@ export default function Settings() {
     fullName: user?.fullName || "",
     bio: user?.bio || "",
     website: user?.website || "",
+    dateOfBirth: user?.dateOfBirth ? new Date(user.dateOfBirth).toISOString().split("T")[0] : "",
+    city: (user as any)?.city || "",
     isPrivate: user?.isPrivate || false,
   });
   const [avatarFile, setAvatarFile] = useState<File | null>(null);
@@ -156,6 +158,32 @@ export default function Settings() {
                   onChange={handleChange}
                   data-testid="input-website"
                 />
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="dateOfBirth">Date of Birth</Label>
+                  <Input
+                    id="dateOfBirth"
+                    name="dateOfBirth"
+                    type="date"
+                    value={(formData as any).dateOfBirth}
+                    onChange={handleChange}
+                    data-testid="input-dob"
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="city">City</Label>
+                  <Input
+                    id="city"
+                    name="city"
+                    placeholder="Your city"
+                    value={(formData as any).city}
+                    onChange={handleChange}
+                    data-testid="input-city"
+                  />
+                </div>
               </div>
 
               <div className="flex items-center justify-between">

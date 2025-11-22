@@ -11,6 +11,7 @@ export interface User {
   avatar?: string;
   website?: string;
   dateOfBirth?: Date;
+  city?: string;
   isPrivate: boolean;
   followers: string[];
   following: string[];
@@ -35,6 +36,7 @@ export const updateProfileSchema = z.object({
   bio: z.string().max(500).optional(),
   website: z.string().url().optional().or(z.literal("")),
   dateOfBirth: z.string().optional(),
+  city: z.string().max(100).optional(),
   isPrivate: z.boolean().optional(),
 });
 

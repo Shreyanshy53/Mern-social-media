@@ -26,35 +26,47 @@ export function SocketProvider({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
-    const wsUrl = `${protocol}//${window.location.host}/ws`;
-    const ws = new WebSocket(wsUrl);
+    try {
+      const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+      const host = window.location.host || "localhost:5000";
+      const wsUrl = `${protocol}//${host}/ws`;
+      
+      const ws = new WebSocket(wsUrl);
 
-    ws.onopen = () => {
-      setIsConnected(true);
-      ws.send(JSON.stringify({ type: "authenticate", userId: user._id }));
-    };
+      ws.onopen = () => {
+        setIsConnected(true);
+        ws.send(JSON.stringify({ type: "authenticate", userId: user._id }));
+      };
 
-    ws.onmessage = (event) => {
-      try {
-        const data = JSON.parse(event.data);
-        if (data.type === "online-users") {
-          setOnlineUsers(new Set(data.users));
+      ws.onmessage = (event) => {
+        try {
+          const data = JSON.parse(event.data);
+          if (data.type === "online-users") {
+            setOnlineUsers(new Set(data.users));
+          }
+        } catch (error) {
+          console.error("Socket message error:", error);
         }
-      } catch (error) {
-        console.error("Socket message error:", error);
-      }
-    };
+      };
 
-    ws.onclose = () => {
+      ws.onerror = (error) => {
+        console.error("WebSocket error:", error);
+        setIsConnected(false);
+      };
+
+      ws.onclose = () => {
+        setIsConnected(false);
+      };
+
+      setSocket(ws);
+
+      return () => {
+        ws.close();
+      };
+    } catch (error) {
+      console.error("WebSocket connection error:", error);
       setIsConnected(false);
-    };
-
-    setSocket(ws);
-
-    return () => {
-      ws.close();
-    };
+    }
   }, [user]);
 
   return (

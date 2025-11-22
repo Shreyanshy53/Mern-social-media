@@ -44,6 +44,10 @@ const userSchema = new Schema<UserDocument>(
     dateOfBirth: {
       type: Date,
     },
+    city: {
+      type: String,
+      default: "",
+    },
     isPrivate: {
       type: Boolean,
       default: false,
