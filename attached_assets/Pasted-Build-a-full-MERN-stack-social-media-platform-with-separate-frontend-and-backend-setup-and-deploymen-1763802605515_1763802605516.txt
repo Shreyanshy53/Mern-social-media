@@ -1,0 +1,130 @@
+Build a full MERN stack social media platform with separate frontend and backend setup and deployment.
+
+💡 IMPORTANT:
+Frontend and backend must be completely separated.
+They should run on different ports during development and be deployed on different cloud platforms.
+
+Example:
+Frontend → React (Vite) → Netlify/Vercel  
+Backend → Express + MongoDB → Render/Railway
+
+Both should communicate using REST APIs and Socket.io using environment URLs.
+
+---
+
+🛠 Tech Stack:
+Frontend: React, TypeScript, Vite, TailwindCSS, ShadCN UI, Axios, Socket.io-client, React Query
+Backend: Node.js, Express.js, MongoDB, Mongoose, JWT Auth, Multer, Cloudinary, Socket.io, WebRTC
+Database: MongoDB (Cloud / Atlas)
+Real-time: Socket.io, WebRTC
+Authentication: JWT, Bcrypt
+Deployment: Netlify/Vercel (frontend) + Render/Railway (backend)
+
+---
+
+🌐 `.env` (Backend format — user will add real credentials later)
+MONGODB_URI=your_mongodb_uri
+JWT_SECRET=your_jwt_secret
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_cloudinary_key
+CLOUDINARY_API_SECRET=your_cloudinary_secret
+PORT=5000
+NODE_ENV=development
+
+🎯 Backend Folder Structure
+server/
+ ├─ src/
+ │   ├─ config/      → db.ts, cloudinary.ts
+ │   ├─ models/      → user.model, post.model, message.model
+ │   ├─ controllers/ → auth, user, post, chat
+ │   ├─ routes/      → auth.routes, user.routes, post.routes
+ │   ├─ services/    → upload.service, chat.service
+ │   ├─ middleware/  → authMiddleware, errorHandler
+ │   ├─ utils/       → token, notification, validators
+ │   ├─ socket/      → rtc, chat.socket
+ │   ├─ app.ts
+ │   └─ server.ts
+ ├─ package.json
+ └─ tsconfig.json
+
+🎨 Frontend Folder Structure
+client/
+ ├─ src/
+ │   ├─ components/ui   → buttons, inputs, modals
+ │   ├─ features/       → auth, posts, chat, profile
+ │   ├─ pages/          → Home, Profile, Chat
+ │   ├─ hooks/          
+ │   ├─ contexts/       → AuthContext, SocketContext
+ │   ├─ services/       → api calls using axios
+ │   ├─ types/          
+ │   └─ main.tsx
+ ├─ package.json
+ └─ vite.config.ts
+
+---
+
+✨ MAIN FEATURES TO BUILD
+
+👤 User Authentication:
+- Register, Login, Forgot Password
+- JWT-based authentication
+- Profile update (bio, avatar, username, website, date of birth)
+- Follow/Unfollow users
+- Private/Public profiles
+
+📝 Posts, Comments & Media Upload:
+- Create/Delete/Edit post with caption, image or video
+- Upload images/video to Cloudinary
+- Like, comment, share, save post
+- Post feed: home, explore, following users
+
+📸 Story Feature (24-hour expiry):
+- Upload image/video story
+- Auto delete after 24 hrs
+- Show stories in top bar like Instagram
+
+💬 Real-Time Chat (Socket.io):
+- One-to-one private chat
+- Text, image, emoji, voice message
+- Show online status, typing, message delivered/seen
+
+📞 Audio & Video Call (WebRTC):
+- One-to-one video call using WebRTC + Socket.io
+- Incoming call popup with accept/reject
+- Screen share & audio mute/unmute
+
+🔔 Real-time Notifications:
+- New message, new follower, like/comment alert
+- Store notifications in DB
+- Display unread count in UI
+- Show toast notifications live
+
+👥 Friend System:
+- Follow, Unfollow, Suggested friends
+- Followers / Following list
+- Show mutual friends
+
+🎨 UI / UX Requirements:
+- Instagram-like modern UI with Tailwind + ShadCN
+- Dark/Light mode support
+- Responsive (Mobile + Desktop)
+- Infinite scrolling feed
+- Popup modals, bottom sheets, skeleton loaders
+
+---
+
+🚀 Deployment Instructions
+📌 Frontend (React App) → Deploy to Netlify or Vercel  
+Build Command: npm run build  
+Publish Directory: dist/  
+
+📌 Backend (Node + Express API) → Deploy to Render  
+Build Command: npm run build  
+Start Command: npm start  
+
+After deployment, replace:
+Frontend .env → VITE_API_URL=https://your-backend.onrender.com
+
+---
+
+Build this full-stack separated frontend-backend social media platform with clean architecture, reusable components, and production-level deployment setup.
