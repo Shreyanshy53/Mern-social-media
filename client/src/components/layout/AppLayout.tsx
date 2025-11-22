@@ -49,11 +49,9 @@ export function AppLayout({ children }: AppLayoutProps) {
                         isActive={location === item.path}
                         data-testid={item.testId}
                       >
-                        <Link href={item.path}>
-                          <a className="flex items-center gap-3">
-                            <item.icon className="h-5 w-5" />
-                            <span>{item.label}</span>
-                          </a>
+                        <Link href={item.path} className="flex items-center gap-3">
+                          <item.icon className="h-5 w-5" />
+                          <span>{item.label}</span>
                         </Link>
                       </SidebarMenuButton>
                     </SidebarMenuItem>

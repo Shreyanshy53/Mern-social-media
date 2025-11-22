@@ -1,0 +1,100 @@
+👤 Phase 3 — User Profile & Follow System
+
+Goal: Handle profile page & social interactions
+
+✔ Update bio, avatar, location, website
+✔ Upload profile picture (Cloudinary)
+✔ Follow / Unfollow APIs
+✔ Followers / Following list
+✔ Profile privacy settings (public/private)
+✔ Suggested users algorithm
+
+📝 Phase 4 — Posts, Comments, Likes (Core Social Feed)
+
+Goal: Main Instagram-like feed
+
+✔ Create text + image + video post (Cloudinary)
+✔ CRUD: Edit, delete post
+✔ Like / Unlike API
+✔ Comments with replies
+✔ Save bookmark posts
+✔ Explore section (trending)
+✔ Infinite scroll feed
+✔ Pagination & caching (React Query)
+
+🌟 Phase 5 — Stories (24hr Expiring Content)
+
+Goal: Instagram-like stories with auto-expire
+
+✔ Upload story (image/video)
+✔ Auto delete after 24 hrs
+✔ Highlighted stories
+✔ Seen/Unseen tracking
+✔ Story preview on top bar
+✔ Progress timer UI
+
+💬 Phase 6 — Real-Time Chat & Messaging
+
+Goal: Live private messaging (Socket.io)
+
+✔ One-to-one chat
+✔ Online/offline user status
+✔ Typing indicator
+✔ Message seen ticks (✔✔)
+✔ Voice message
+✔ Image, emoji support
+✔ Store chat history in Mongo
+✔ Socket.io implementation
+
+📞 Phase 7 — Audio & Video Calling (WebRTC)
+
+Goal: Full real-time calling like Instagram/WhatsApp
+
+✔ Setup WebRTC + Socket signaling
+✔ Incoming call popup
+✔ Accept/Reject UI
+✔ Mute/unmute, turn off camera
+✔ End call functionality
+✔ Screen sharing
+✔ Ringing tone integration
+
+🔔 Phase 8 — Notifications System
+
+Goal: Display real-time alerts
+
+✔ Real-time alerts for:
+
+New follower
+
+Message received
+
+Post liked/commented
+
+Call notification
+✔ Notification popup & badge count
+✔ Notification history page
+✔ Toast popups (UI)
+
+🌐 Final Deployment
+
+Goal: Fully hosted platform
+
+Component	Hosting Service
+Frontend	Netlify / Vercel
+Backend	Render / Railway
+Database	MongoDB Atlas
+Images/Videos	Cloudinary
+WebSocket	Render / Self-hosted
+
+🎯 Fix environment-based URLs in frontend:
+
+const API_URL = import.meta.env.VITE_API_URL;
+
+📸 Extra Add-on Features (Future Upgrades)
+Feature	Status
+Reels / Short videos	🔜 Advanced
+Group chat with admin roles	🔜 Advanced
+Username tagging (@mention)	👍 Included
+Hashtags	👍 Included
+Dark/light theme	👍 Included
+Multi-language support	🌎 Optional

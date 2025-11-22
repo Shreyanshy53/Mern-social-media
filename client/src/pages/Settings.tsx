@@ -107,14 +107,14 @@ export default function Settings() {
                     className="hidden"
                     data-testid="input-avatar"
                   />
-                  <label htmlFor="avatar">
-                    <Button type="button" variant="outline" asChild>
-                      <span className="cursor-pointer">
-                        <Upload className="h-4 w-4 mr-2" />
-                        Change Photo
-                      </span>
-                    </Button>
-                  </label>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => document.getElementById("avatar")?.click()}
+                  >
+                    <Upload className="h-4 w-4 mr-2" />
+                    Change Photo
+                  </Button>
                 </div>
               </div>
 
