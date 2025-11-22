@@ -1,16 +1,44 @@
-# Design Guidelines: MERN Stack Social Media Platform
+# Design Guidelines: ShreyVerse - Cosmic Social Media Platform
 
-## Design Approach: Reference-Based (Instagram/Twitter)
+## Brand Identity: ShreyVerse
 
-**Primary References**: Instagram (primary), Twitter/X (secondary), LinkedIn (tertiary)
-**Rationale**: Social media platforms require familiar interaction patterns, content-first layouts, and efficient navigation. Users expect Instagram-like visual hierarchy and interaction models.
+**Application Name**: ShreyVerse - Connect with the cosmos of friends
+
+**Design Philosophy**: A cosmic-themed social media platform with galaxy blue as the primary color and stardust white as the secondary palette. The design evokes a sense of exploration, connection, and digital universe.
 
 **Key Design Principles**:
+- Cosmic elegance: Galaxy blue (#1a255a) paired with stardust white (#f5f5f7)
 - Content supremacy: Posts, stories, and media are primary focus
 - Familiar patterns: Leverage established social media conventions
 - Efficient navigation: Quick access to feed, profile, chat, notifications
 - Real-time clarity: Visual indicators for online status, typing, notifications
 - Minimal friction: Streamlined posting, messaging, and interaction flows
+
+---
+
+## Color Palette: Galaxy Blue & Stardust White
+
+### Light Mode
+- **Background**: Stardust White (#f5f5f7) - clean, spacious feel
+- **Foreground/Text**: Galaxy Blue (#1a255a) - deep, rich blue text
+- **Primary Accent**: Galaxy Blue (#4d6fcf) - interactive elements and CTAs
+- **Cards**: Pure White (#ffffff) - elevated content containers
+- **Borders**: Light Galaxy Blue (#d4e0f0) - subtle structure
+- **Sidebar**: Off-white (#fafafa) - secondary navigation space
+
+### Dark Mode
+- **Background**: Deep Galaxy Blue (#1a2456) - cosmic night sky
+- **Foreground/Text**: Stardust White (#f5f5f7) - bright, readable text
+- **Primary Accent**: Bright Galaxy Blue (#6b8cff) - glowing interactive elements
+- **Cards**: Dark Galaxy Blue (#2d3a6b) - elevated content on cosmic background
+- **Borders**: Medium Galaxy Blue (#425589) - structure on dark background
+- **Sidebar**: Very Dark Galaxy Blue (#162347) - deepest blue for navigation
+
+### Semantic Colors
+- **Success**: #22c55e (green - unchanged, works with scheme)
+- **Warning**: #f59e0b (amber - unchanged, works with scheme)
+- **Destructive**: #ef4444 (red - unchanged, works with scheme)
+- **Online Status**: #22c55e (green dot on avatars)
 
 ---
 
@@ -56,7 +84,7 @@
 
 ### Navigation
 **Top App Bar** (fixed, sticky):
-- Platform logo/name (left)
+- ShreyVerse logo/name (left) - in Galaxy Blue
 - Search bar (center, expandable on mobile)
 - Icons: Home, Messages, Notifications, Profile (right)
 - Notification badge with unread count
@@ -64,12 +92,12 @@
 **Side Navigation** (desktop only):
 - Home, Explore, Messages, Notifications, Profile, Create Post
 - Icon + label format
-- Active state: bold with accent underline
+- Active state: bold with Galaxy Blue accent underline
 
 **Bottom Tab Bar** (mobile only):
 - Same icons as side nav
 - Fixed bottom position
-- Active state highlighting
+- Active state highlighting in Galaxy Blue
 
 ### Feed Components
 **Post Card**:
@@ -81,7 +109,7 @@
 - Add comment input (inline)
 
 **Story Circle**:
-- Circular avatar with gradient ring (if unseen)
+- Circular avatar with Galaxy Blue gradient ring (if unseen)
 - Username below
 - Horizontal scroll container at top of feed
 
@@ -91,44 +119,44 @@
 - Name + last message preview
 - Timestamp (right)
 - Online indicator (green dot on avatar)
-- Unread badge
+- Unread badge in Galaxy Blue
 
 **Message Bubble**:
-- Sent messages: Aligned right, accent background
-- Received: Aligned left, neutral background
+- Sent messages: Aligned right, Galaxy Blue background
+- Received: Aligned left, neutral/card background
 - Rounded corners (more rounded than standard buttons)
 - Timestamp below
 - Seen checkmarks (double check icons)
 
 **Typing Indicator**:
-- Three animated dots in message bubble style
+- Three animated dots in Galaxy Blue message bubble style
 - Appears below last message
 
 ### Profile
 **Profile Header**:
 - Cover area (optional background)
 - Avatar (large, centered or left)
-- Username (bold, large)
+- Username (bold, large, Galaxy Blue)
 - Bio (normal weight)
 - Stats row: Posts, Followers, Following (clickable)
-- Follow/Unfollow button (prominent)
+- Follow/Unfollow button (prominent, Galaxy Blue)
 - Edit Profile button (for own profile)
 
 **Profile Grid**:
 - 3-column grid of posts (square thumbnails)
-- Hover state shows like/comment counts
+- Hover state shows like/comment counts in Galaxy Blue
 
 ### Modals & Overlays
 **Create Post Modal**:
 - Image/video upload area (drag-drop or click)
 - Caption textarea
 - Location tag, mention options
-- Post button (top right)
+- Post button (top right) - Galaxy Blue
 
 **Story Viewer**:
 - Full-screen overlay
 - Story content (centered)
-- Progress bar segments (top)
+- Progress bar segments (top) - Galaxy Blue
 - Previous/Next navigation (tap left/right)
 - Close button (top right)
 
@@ -153,22 +181,22 @@
 ### Forms & Inputs
 **Input Fields**:
 - Rounded corners (md)
-- Border on default, accent on focus
+- Galaxy Blue border on default, accent on focus
 - Consistent height (h-10 or h-12)
 - Placeholder styling
 
 **Buttons**:
-- Primary: Filled with accent
-- Secondary: Outline style
+- Primary: Filled with Galaxy Blue
+- Secondary: Outline style with Galaxy Blue border
 - Ghost: Text only for tertiary actions
 - Rounded corners (md)
-- When overlaying images: Semi-transparent background with backdrop blur
+- When overlaying images: Semi-transparent Galaxy Blue background with backdrop blur
 
 ### Real-time Indicators
 - **Online Status**: Small green dot on avatar
-- **Typing Indicator**: Three animated dots
+- **Typing Indicator**: Three animated dots in Galaxy Blue
 - **Seen Status**: Double checkmark icons
-- **Notification Badge**: Red circle with count
+- **Notification Badge**: Galaxy Blue circle with count
 
 ---
 
@@ -178,7 +206,7 @@
 - Subtle fade-in for new messages/notifications
 - Smooth page transitions (150-200ms)
 - Like button pulse on tap
-- Story progress bar animation
+- Story progress bar animation in Galaxy Blue
 - Typing indicator dots animation
 
 **Avoid**: Heavy scroll animations, parallax effects, complex transitions
@@ -198,8 +226,8 @@
 
 **Placeholder Strategy**:
 - Use skeleton loaders for loading states
-- Default avatar: Initials or generic user icon
-- Image upload areas: Dashed border with upload icon
+- Default avatar: Initials in Galaxy Blue circle or generic user icon
+- Image upload areas: Dashed Galaxy Blue border with upload icon
 
 **No Hero Image**: This is an application, not a marketing site. Launch directly into authenticated feed or login screen.
 
@@ -212,13 +240,14 @@ Implement theme toggle (icon in profile or settings):
 - Smooth transition between modes (200ms)
 - Persist user preference in localStorage
 - High contrast text in both modes for accessibility
+- Galaxy blue adapts luminosity: lighter in dark mode, deeper in light mode
 
 ---
 
 ## Responsive Behavior
 
 **Mobile** (< 768px):
-- Bottom tab navigation
+- Bottom tab navigation in Galaxy Blue theme
 - Full-width feed
 - Collapsible search
 - Stories horizontal scroll

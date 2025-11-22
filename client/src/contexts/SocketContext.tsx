@@ -29,8 +29,8 @@ export function SocketProvider({ children }: { children: React.ReactNode }) {
     try {
       const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
       const hostname = window.location.hostname || "localhost";
-      const port = window.location.port || "5000";
-      const wsUrl = `${protocol}//${hostname}:${port}/ws`;
+      const port = window.location.port ? `:${window.location.port}` : "";
+      const wsUrl = `${protocol}//${hostname}${port}/ws`;
       
       const ws = new WebSocket(wsUrl);
 
