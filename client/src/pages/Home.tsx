@@ -11,11 +11,11 @@ import type { Post, Story, User } from "@shared/schema";
 export default function Home() {
   const [selectedStory, setSelectedStory] = useState<(Story & { user?: User }) | null>(null);
 
-  const { data: stories, isLoading: storiesLoading } = useQuery<(Story & { user?: User })[]>({
+  const { data: stories, isLoading: storiesLoading } = useQuery<(Story & { userId?: User })[]>({
     queryKey: ["/api/stories"],
   });
 
-  const { data: posts, isLoading: postsLoading } = useQuery<(Post & { user?: User })[]>({
+  const { data: posts, isLoading: postsLoading } = useQuery<(Post & { userId?: User })[]>({
     queryKey: ["/api/posts/feed"],
   });
 

@@ -13,7 +13,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
 
 interface PostCardProps {
-  post: Post & { user?: User };
+  post: Post & { userId?: User };
 }
 
 export function PostCard({ post }: PostCardProps) {
@@ -92,7 +92,7 @@ export function PostCard({ post }: PostCardProps) {
       const shareUrl = `${window.location.origin}?postId=${post._id}`;
       if (navigator.share) {
         await navigator.share({
-          title: `Check out this post from ${post.user?.username}`,
+          title: `Check out this post from ${(post.userId as any)?.username}`,
           url: shareUrl,
         });
       } else {
@@ -115,18 +115,18 @@ export function PostCard({ post }: PostCardProps) {
   return (
     <Card className="mb-4" data-testid={`post-${post._id}`}>
       <CardHeader className="flex flex-row items-center gap-3 p-4">
-        <Link href={`/profile/${post.userId}`}>
+        <Link href={`/profile/${typeof post.userId === "string" ? post.userId : (post.userId as any)?._id}`}>
           <Avatar className="h-10 w-10">
-            <AvatarImage src={post.user?.avatar} />
-            <AvatarFallback>{post.user?.username?.[0]?.toUpperCase() || "U"}</AvatarFallback>
+            <AvatarImage src={(post.userId as any)?.avatar} />
+            <AvatarFallback>{(post.userId as any)?.username?.[0]?.toUpperCase() || "U"}</AvatarFallback>
           </Avatar>
         </Link>
         <div className="flex-1">
           <div className="flex items-center gap-2">
-            <Link href={`/profile/${post.userId}`} className="font-heading font-semibold hover:underline" data-testid="post-username">
-              {post.user?.fullName || post.user?.username}
+            <Link href={`/profile/${typeof post.userId === "string" ? post.userId : (post.userId as any)?._id}`} className="font-heading font-semibold hover:underline" data-testid="post-username">
+              {(post.userId as any)?.fullName || (post.userId as any)?.username || "Unknown User"}
             </Link>
-            <span className="text-xs text-muted-foreground">@{post.user?.username}</span>
+            <span className="text-xs text-muted-foreground">@{(post.userId as any)?.username}</span>
             <span className="text-xs text-muted-foreground">•</span>
             <span className="text-xs text-muted-foreground" data-testid="post-timestamp">
               {formatDistanceToNow(new Date(post.createdAt), { addSuffix: true })}
@@ -203,8 +203,8 @@ export function PostCard({ post }: PostCardProps) {
 
         {post.caption && (
           <p className="text-sm" data-testid="post-caption">
-            <Link href={`/profile/${post.userId}`} className="font-semibold hover:underline mr-2">
-              {post.user?.username}
+            <Link href={`/profile/${typeof post.userId === "string" ? post.userId : (post.userId as any)?._id}`} className="font-semibold hover:underline mr-2">
+              {(post.userId as any)?.username || "Unknown"}
             </Link>
             {post.caption}
           </p>
@@ -217,12 +217,12 @@ export function PostCard({ post }: PostCardProps) {
                 comments.map((comment: any) => (
                   <div key={comment._id} className="flex gap-2">
                     <Avatar className="h-8 w-8">
-                      <AvatarImage src={comment.userId?.avatar} />
-                      <AvatarFallback>{comment.userId?.username?.[0]?.toUpperCase()}</AvatarFallback>
+                      <AvatarImage src={typeof comment.userId === "string" ? undefined : (comment.userId as any)?.avatar} />
+                      <AvatarFallback>{typeof comment.userId === "string" ? "U" : (comment.userId as any)?.username?.[0]?.toUpperCase()}</AvatarFallback>
                     </Avatar>
                     <div className="flex-1">
                       <div className="bg-muted rounded-lg px-3 py-2">
-                        <p className="font-semibold text-sm">{comment.userId?.username}</p>
+                        <p className="font-semibold text-sm">{typeof comment.userId === "string" ? "User" : (comment.userId as any)?.fullName || (comment.userId as any)?.username}</p>
                         <p className="text-sm">{comment.text}</p>
                       </div>
                       <p className="text-xs text-muted-foreground mt-1">
