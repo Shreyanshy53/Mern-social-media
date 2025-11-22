@@ -13,6 +13,7 @@ import { useSocket } from "@/contexts/SocketContext";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { formatDistanceToNow } from "date-fns";
+import { VideoCallModal } from "@/components/modals/VideoCallModal";
 import type { Conversation, Message, User } from "@shared/schema";
 
 export default function Chat() {
@@ -139,35 +140,15 @@ export default function Chat() {
 
   return (
     <AppLayout>
-      {isCallActive && (
-        <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 rounded-lg">
-          <div className="bg-background rounded-lg p-8 text-center max-w-md">
-            <div className="mb-6">
-              {callType === "audio" ? (
-                <Phone className="h-12 w-12 mx-auto mb-4" />
-              ) : (
-                <Video className="h-12 w-12 mx-auto mb-4" />
-              )}
-            </div>
-            <p className="text-lg font-semibold mb-2">
-              {callType === "audio" ? "Audio" : "Video"} Call
-            </p>
-            <p className="text-muted-foreground mb-6">
-              Calling {selectedConv?.otherUser?.username}...
-            </p>
-            <div className="flex gap-2 justify-center">
-              <Button
-                variant="destructive"
-                onClick={() => {
-                  setIsCallActive(false);
-                  setCallType(null);
-                }}
-              >
-                End Call
-              </Button>
-            </div>
-          </div>
-        </div>
+      {selectedConv?.otherUser && (
+        <VideoCallModal
+          isOpen={isCallActive}
+          onClose={() => {
+            setIsCallActive(false);
+            setCallType(null);
+          }}
+          otherUser={selectedConv.otherUser}
+        />
       )}
       <div className="h-[calc(100vh-4rem)] md:h-screen flex">
         {/* Conversations List */}
