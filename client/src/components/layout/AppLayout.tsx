@@ -45,13 +45,17 @@ export function AppLayout({ children }: AppLayoutProps) {
                   {menuItems.map((item) => (
                     <SidebarMenuItem key={item.path}>
                       <SidebarMenuButton
-                        onClick={() => window.location.hash = item.path}
+                        asChild
                         isActive={location === item.path}
                         data-testid={item.testId}
                         className="flex items-center gap-3"
                       >
-                        <item.icon className="h-5 w-5" />
-                        <span>{item.label}</span>
+                        <Link href={item.path}>
+                          <a className="flex items-center gap-3 w-full">
+                            <item.icon className="h-5 w-5" />
+                            <span>{item.label}</span>
+                          </a>
+                        </Link>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                   ))}
