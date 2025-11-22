@@ -6,8 +6,23 @@ import express, {
   Response,
   NextFunction,
 } from "express";
+import fs from "fs";
 
 import { registerRoutes } from "./routes";
+import { connectDatabase } from "./config/database";
+import { configureCloudinary } from "./config/cloudinary";
+
+// Ensure uploads directory exists
+const uploadsDir = "/tmp/uploads";
+if (!fs.existsSync(uploadsDir)) {
+  fs.mkdirSync(uploadsDir, { recursive: true });
+}
+
+// Connect to MongoDB
+connectDatabase();
+
+// Configure Cloudinary
+configureCloudinary();
 
 export function log(message: string, source = "express") {
   const formattedTime = new Date().toLocaleTimeString("en-US", {
