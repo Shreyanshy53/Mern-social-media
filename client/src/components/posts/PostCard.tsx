@@ -1,10 +1,12 @@
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
-import { Heart, MessageCircle, Send, Bookmark, MoreHorizontal } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Heart, MessageCircle, Send, Bookmark, MoreHorizontal, Share2 } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
-import type { Post, User } from "@shared/schema";
+import type { Post, User, Comment } from "@shared/schema";
 import { Link } from "wouter";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useAuth } from "@/contexts/AuthContext";
@@ -19,6 +21,14 @@ export function PostCard({ post }: PostCardProps) {
   const { toast } = useToast();
   const [isLiked, setIsLiked] = useState(post.likes.includes(currentUser?._id || ""));
   const [likesCount, setLikesCount] = useState(post.likes.length);
+  const [showComments, setShowComments] = useState(false);
+  const [commentText, setCommentText] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const { data: comments = [] } = useQuery<(Comment & { userId?: User })[]>({
+    queryKey: ["/api/posts", post._id, "comments"],
+    enabled: showComments,
+  });
 
   const handleLike = async () => {
     try {
@@ -46,6 +56,57 @@ export function PostCard({ post }: PostCardProps) {
       toast({
         title: "Error",
         description: "Failed to save post",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleCommentSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!commentText.trim()) return;
+
+    setIsSubmitting(true);
+    try {
+      await apiRequest("POST", `/api/posts/${post._id}/comments`, {
+        text: commentText,
+      });
+      setCommentText("");
+      queryClient.invalidateQueries({ queryKey: ["/api/posts", post._id, "comments"] });
+      toast({
+        title: "Comment added",
+        description: "Your comment has been posted",
+      });
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to post comment",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleShare = async () => {
+    try {
+      const shareUrl = `${window.location.origin}?postId=${post._id}`;
+      if (navigator.share) {
+        await navigator.share({
+          title: `Check out this post from ${post.user?.username}`,
+          url: shareUrl,
+        });
+      } else {
+        // Fallback: copy to clipboard
+        await navigator.clipboard.writeText(shareUrl);
+        toast({
+          title: "Copied",
+          description: "Post link copied to clipboard",
+        });
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to share post",
         variant: "destructive",
       });
     }
@@ -107,11 +168,21 @@ export function PostCard({ post }: PostCardProps) {
           >
             <Heart className={`h-6 w-6 ${isLiked ? "fill-red-500 text-red-500" : ""}`} />
           </Button>
-          <Button variant="ghost" size="icon" data-testid="button-comment">
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            onClick={() => setShowComments(!showComments)}
+            data-testid="button-comment"
+          >
             <MessageCircle className="h-6 w-6" />
           </Button>
-          <Button variant="ghost" size="icon" data-testid="button-share">
-            <Send className="h-6 w-6" />
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            onClick={handleShare}
+            data-testid="button-share"
+          >
+            <Share2 className="h-6 w-6" />
           </Button>
           <Button
             variant="ghost"
@@ -137,6 +208,52 @@ export function PostCard({ post }: PostCardProps) {
             </Link>
             {post.caption}
           </p>
+        )}
+
+        {showComments && (
+          <div className="border-t pt-4 space-y-3" data-testid="comments-section">
+            <div className="max-h-64 overflow-y-auto space-y-2">
+              {comments && comments.length > 0 ? (
+                comments.map((comment: any) => (
+                  <div key={comment._id} className="flex gap-2">
+                    <Avatar className="h-8 w-8">
+                      <AvatarImage src={comment.userId?.avatar} />
+                      <AvatarFallback>{comment.userId?.username?.[0]?.toUpperCase()}</AvatarFallback>
+                    </Avatar>
+                    <div className="flex-1">
+                      <div className="bg-muted rounded-lg px-3 py-2">
+                        <p className="font-semibold text-sm">{comment.userId?.username}</p>
+                        <p className="text-sm">{comment.text}</p>
+                      </div>
+                      <p className="text-xs text-muted-foreground mt-1">
+                        {formatDistanceToNow(new Date(comment.createdAt), { addSuffix: true })}
+                      </p>
+                    </div>
+                  </div>
+                ))
+              ) : (
+                <p className="text-sm text-muted-foreground">No comments yet. Be the first to comment!</p>
+              )}
+            </div>
+
+            <form onSubmit={handleCommentSubmit} className="flex gap-2">
+              <Input
+                placeholder="Add a comment..."
+                value={commentText}
+                onChange={(e) => setCommentText(e.target.value)}
+                disabled={isSubmitting}
+                data-testid="input-comment"
+              />
+              <Button 
+                type="submit" 
+                size="sm"
+                disabled={isSubmitting || !commentText.trim()}
+                data-testid="button-submit-comment"
+              >
+                Post
+              </Button>
+            </form>
+          </div>
         )}
       </CardContent>
     </Card>
