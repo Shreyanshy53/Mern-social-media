@@ -62,7 +62,5 @@ const userSchema = new Schema<UserDocument>(
   }
 );
 
-userSchema.index({ username: 1 });
-userSchema.index({ email: 1 });
 
 export const User = mongoose.model<UserDocument>("User", userSchema);

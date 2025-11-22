@@ -34,19 +34,14 @@ export default function Explore() {
             ))
           ) : posts && posts.length > 0 ? (
             posts.map((post) => (
-              <Link key={post._id} href={`/post/${post._id}`}>
-                <a
-                  className="relative aspect-square overflow-hidden hover-elevate"
-                  data-testid={`explore-post-${post._id}`}
-                >
-                  {post.mediaUrl && (
-                    <img
-                      src={post.mediaUrl}
-                      alt="Post"
-                      className="w-full h-full object-cover"
-                    />
-                  )}
-                </a>
+              <Link key={post._id} href={`/post/${post._id}`} className="relative aspect-square overflow-hidden hover-elevate" data-testid={`explore-post-${post._id}`}>
+                {post.mediaUrl && (
+                  <img
+                    src={post.mediaUrl}
+                    alt="Post"
+                    className="w-full h-full object-cover"
+                  />
+                )}
               </Link>
             ))
           ) : (

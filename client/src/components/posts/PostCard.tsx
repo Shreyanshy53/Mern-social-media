@@ -55,18 +55,14 @@ export function PostCard({ post }: PostCardProps) {
     <Card className="mb-4" data-testid={`post-${post._id}`}>
       <CardHeader className="flex flex-row items-center gap-3 p-4">
         <Link href={`/profile/${post.userId}`}>
-          <a>
-            <Avatar className="h-10 w-10">
-              <AvatarImage src={post.user?.avatar} />
-              <AvatarFallback>{post.user?.username?.[0].toUpperCase()}</AvatarFallback>
-            </Avatar>
-          </a>
+          <Avatar className="h-10 w-10">
+            <AvatarImage src={post.user?.avatar} />
+            <AvatarFallback>{post.user?.username?.[0].toUpperCase()}</AvatarFallback>
+          </Avatar>
         </Link>
         <div className="flex-1">
-          <Link href={`/profile/${post.userId}`}>
-            <a className="font-heading font-semibold hover:underline" data-testid="post-username">
-              {post.user?.username}
-            </a>
+          <Link href={`/profile/${post.userId}`} className="font-heading font-semibold hover:underline" data-testid="post-username">
+            {post.user?.username}
           </Link>
           <p className="text-xs text-muted-foreground">
             {formatDistanceToNow(new Date(post.createdAt), { addSuffix: true })}
@@ -136,10 +132,8 @@ export function PostCard({ post }: PostCardProps) {
 
         {post.caption && (
           <p className="text-sm" data-testid="post-caption">
-            <Link href={`/profile/${post.userId}`}>
-              <a className="font-semibold hover:underline mr-2">
-                {post.user?.username}
-              </a>
+            <Link href={`/profile/${post.userId}`} className="font-semibold hover:underline mr-2">
+              {post.user?.username}
             </Link>
             {post.caption}
           </p>

@@ -90,12 +90,10 @@ export default function Profile() {
               </h1>
               {isOwnProfile ? (
                 <Link href="/settings">
-                  <a>
-                    <Button variant="secondary" data-testid="button-edit-profile">
-                      <Settings className="h-4 w-4 mr-2" />
-                      Edit Profile
-                    </Button>
-                  </a>
+                  <Button variant="secondary" data-testid="button-edit-profile">
+                    <Settings className="h-4 w-4 mr-2" />
+                    Edit Profile
+                  </Button>
                 </Link>
               ) : (
                 <Button
@@ -173,16 +171,14 @@ export default function Profile() {
                 ))
               ) : posts && posts.length > 0 ? (
                 posts.map((post) => (
-                  <Link key={post._id} href={`/post/${post._id}`}>
-                    <a className="relative aspect-square overflow-hidden hover-elevate" data-testid={`grid-post-${post._id}`}>
-                      {post.mediaUrl && (
-                        <img
-                          src={post.mediaUrl}
-                          alt="Post"
-                          className="w-full h-full object-cover"
-                        />
-                      )}
-                    </a>
+                  <Link key={post._id} href={`/post/${post._id}`} className="relative aspect-square overflow-hidden hover-elevate" data-testid={`grid-post-${post._id}`}>
+                    {post.mediaUrl && (
+                      <img
+                        src={post.mediaUrl}
+                        alt="Post"
+                        className="w-full h-full object-cover"
+                      />
+                    )}
                   </Link>
                 ))
               ) : (
@@ -202,16 +198,14 @@ export default function Profile() {
                   ))
                 ) : savedPosts && savedPosts.length > 0 ? (
                   savedPosts.map((post) => (
-                    <Link key={post._id} href={`/post/${post._id}`}>
-                      <a className="relative aspect-square overflow-hidden hover-elevate">
-                        {post.mediaUrl && (
-                          <img
-                            src={post.mediaUrl}
-                            alt="Post"
-                            className="w-full h-full object-cover"
-                          />
-                        )}
-                      </a>
+                    <Link key={post._id} href={`/post/${post._id}`} className="relative aspect-square overflow-hidden hover-elevate">
+                      {post.mediaUrl && (
+                        <img
+                          src={post.mediaUrl}
+                          alt="Post"
+                          className="w-full h-full object-cover"
+                        />
+                      )}
                     </Link>
                   ))
                 ) : (

@@ -69,21 +69,17 @@ export default function Notifications() {
                   data-testid={`notification-${notification._id}`}
                 >
                   <Link href={`/profile/${notification.fromUserId}`}>
-                    <a>
-                      <Avatar className="h-12 w-12">
-                        <AvatarImage src={notification.fromUser?.avatar} />
-                        <AvatarFallback>
-                          {notification.fromUser?.username?.[0].toUpperCase()}
-                        </AvatarFallback>
-                      </Avatar>
-                    </a>
+                    <Avatar className="h-12 w-12">
+                      <AvatarImage src={notification.fromUser?.avatar} />
+                      <AvatarFallback>
+                        {notification.fromUser?.username?.[0].toUpperCase()}
+                      </AvatarFallback>
+                    </Avatar>
                   </Link>
                   <div className="flex-1">
                     <p className="text-sm">
-                      <Link href={`/profile/${notification.fromUserId}`}>
-                        <a className="font-semibold hover:underline">
-                          {notification.fromUser?.username}
-                        </a>
+                      <Link href={`/profile/${notification.fromUserId}`} className="font-semibold hover:underline">
+                        {notification.fromUser?.username}
                       </Link>{" "}
                       {getNotificationText(notification)}
                     </p>

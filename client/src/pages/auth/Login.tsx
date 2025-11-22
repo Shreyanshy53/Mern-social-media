@@ -89,10 +89,8 @@ export default function Login() {
           </form>
           <div className="mt-6 text-center text-sm text-muted-foreground">
             Don't have an account?{" "}
-            <Link href="/register">
-              <a className="text-primary hover:underline font-medium" data-testid="link-register">
-                Sign up
-              </a>
+            <Link href="/register" className="text-primary hover:underline font-medium" data-testid="link-register">
+              Sign up
             </Link>
           </div>
         </CardContent>
